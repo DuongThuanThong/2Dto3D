@@ -50,9 +50,18 @@
 
 ---
 
-## BƯỚC 3 — Xem SOURCE GỐC tham khảo (trong `gitprojectsthamkhao/`)
+## BƯỚC 3 — Xem SOURCE GỐC tham khảo (trong `gitprojectsthamkhao/` — CHỈ LOCAL)
 
-Thư mục này chứa **2 repo gốc** (đã gỡ `.git`, giữ nguyên source để tham khảo, không chạy):
+> ⚠️ **LƯU Ý QUAN TRỌNG:** `gitprojectsthamkhao/` chứa 2 repo của **giảng viên/người khác** (Depth-Anything-V2 & NVIDIA 3DObjectReconstruction). Tôi **KHÔNG push folder này lên GitHub** (không phải code của bạn, tránh vấn đề bản quyền & rác repo). Nó chỉ tồn tại **trên máy bạn** để tham khảo.
+>
+> - Trên GitHub, bạn không thấy folder này.
+> - Nếu clone repo GitHub về máy khác và muốn tham khảo, tự clone lại:
+>   ```powershell
+>   git clone https://github.com/DepthAnything/Depth-Anything-V2.git
+>   git clone https://github.com/NVIDIA/3DObjectReconstruction.git
+>   ```
+
+Cấu trúc 2 repo gốc (chỉ có trên máy bạn):
 
 ```
 gitprojectsthamkhao/
@@ -142,9 +151,8 @@ python -m src.main --ui
 │       ├── depth_providers.py
 │       ├── model_zoo.py
 │       └── hf_fallback.py
-├── gitprojectsthamkhao/          # 📦 2 REPO GỐC (tham khảo, không chạy)
-│   ├── Depth-Anything-V2/
-│   └── NVIDIA-3DObjectReconstruction/
+├── gitprojectsthamkhao/          # 📦 (CHỈ LOCAL — KHÔNG push lên GitHub)
+│   │                             #    2 repo gốc tham khảo, tự clone nếu cần
 ├── inputs/                       # 🖼️ ẢNH đầu vào
 ├── outputs/                      # 📤 KẾT QUẢ (.ply, depth_colormap.png)
 ├── KẾ HOẠCH 2D SANG 3D.md        # Kế hoạch 4 bước (Refine→Data→Feature→Technical)
