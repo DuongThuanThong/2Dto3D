@@ -21,6 +21,6 @@ outputs/
 .DS_Store
 Thumbs.db
 
-# ===== Không push repo git con (đã gỡ .git) =====
-# Nếu lỡ còn .git trong các thư mục con, bỏ qua để tránh lỗi nested repo
-**/.git/
+# ===== Repo tham khảo của giảng viên (KHÔNG push lên GitHub) =====
+# Chỉ để tham khảo local, không đưa lên repo cá nhân
+gitprojectsthamkhao/
