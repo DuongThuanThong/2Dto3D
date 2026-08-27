@@ -1,0 +1,73 @@
+services:
+  reconstruction-app:
+    # Build configuration (used when BUILD_MODE=local)
+    build:
+      context: ../../
+      # Auto-detect architecture: use Dockerfile.aarch64 for arm64, regular Dockerfile for amd64
+      # Auto-detect architecture: use Dockerfile.aarch64 for ARM64, Dockerfile for x86_64/amd64
+      dockerfile: ${DOCKERFILE:-docker/Dockerfile}${ARCH_SUFFIX}
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    
+    # Image configuration - can be overridden with IMAGE_NAME env var
+    image: ${IMAGE_NAME:-3d-object-reconstruction:latest}
+    container_name: 3d-object-reconstruction-container-${USER:-default}
+    
+    # Shared memory size - useful for heavy workloads (adjust this as needed)
+    shm_size: 8gb
+    
+    # GPU support - use runtime for legacy docker-compose compatibility
+    runtime: nvidia
+    
+    # Environment variables
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
+      - CUDA_VISIBLE_DEVICES=0
+      - PYTHONPATH=/workspace/3d-object-reconstruction
+      # PyOpenGL reads this at first OpenGL import; must not rely on in-app assignment after pyrender import.
+      - PYOPENGL_PLATFORM=egl
+    
+    # Working directory
+    working_dir: /workspace/3d-object-reconstruction
+    
+    # Volume mounts
+    volumes:
+      # Mount source code
+      - ../../src:/workspace/3d-object-reconstruction/src
+      # Mount data folder
+      - ../../data:/workspace/3d-object-reconstruction/data
+      # Mount notebooks for development
+      - ../../notebooks:/workspace/3d-object-reconstruction/notebooks
+      # Mount README.md
+      - ../../README.md:/workspace/3d-object-reconstruction/README.md
+
+    
+    # Port mappings (for Jupyter notebook) - dynamically allocated
+    ports:
+      - "${JUPYTER_HOST_PORT:-8888}:8888"
+      
+    # Keep container running
+    stdin_open: true
+    tty: true
+        
+    # Restart policy
+    restart: unless-stopped
+    
+    # User-specific network
+    networks:
+      - reconstruction-network
+
+
+# User-specific network to avoid conflicts
+networks:
+  reconstruction-network:
+    name: 3d-recon-network-${USER:-default}
+    driver: bridge
+
+
+volumes:
+  weights:
+    driver: local
+  output:
+    driver: local 

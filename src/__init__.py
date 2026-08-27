@@ -1,0 +1,1 @@
+"""Gói src — mã nguồn pipeline 2D -> 3D."""

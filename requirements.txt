@@ -1,0 +1,24 @@
+# ============================================================
+# PHỤ THUỘC BẮT BUỘC (đã có sẵn trên máy bạn)
+# ============================================================
+numpy
+opencv-python
+pillow
+scipy
+matplotlib
+
+# ============================================================
+# PHẦN LOGIC NÂNG CAO (tùy chọn — để sinh mesh / lọc tinh)
+# ============================================================
+# open3d          # nếu muốn sinh mesh .obj / remove_statistical_outlier mạnh
+
+# ============================================================
+# PHẦN AI (chỉ cần khi bật --ai)
+#  - torch CPU build (nhẹ hơn bản đầy đủ):
+#      pip install torch --index-url https://download.pytorch.org/whl/cpu
+#  - huggingface_hub để tải weights tự động
+#  - Trỏ PYTHONPATH tới Depth-Anything-V2 để import depth_anything_v2
+# ============================================================
+# torch            # bản CPU wheel (xem dòng trên)
+# huggingface_hub  # tải weights model
+# transformers     # chỉ khi dùng hf_fallback.use_torch=True

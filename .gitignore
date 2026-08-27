@@ -1,0 +1,26 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# ===== Output dự án (file sinh ra khi chạy) =====
+outputs/
+
+# ===== Môi trường / IDE =====
+.vscode/
+.idea/
+*.log
+
+# ===== Files tạm =====
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ===== Không push repo git con (đã gỡ .git) =====
+# Nếu lỡ còn .git trong các thư mục con, bỏ qua để tránh lỗi nested repo
+**/.git/
